@@ -1,0 +1,36 @@
+<%# Layout `grid` — an academic-year grid (Fall / Spring / Summer) for the
+    at-a-glance history with its footnotes beneath, then the courses, each
+    with a one-line summary of how often it was taught, then the programs
+    directed. Raw HTML for the same reason as the `table`
+    layout: row headers and cell classes. -%>
+### Teaching Assignments
+
+<table class="teaching-table teaching-grid">
+<thead>
+<tr><th scope="col">Year</th><% CV::Teaching::SEASONS.each do |s| %><th scope="col"><%= s %></th><% end %></tr>
+</thead>
+<tbody>
+<%- t.academic_years.each do |year| -%>
+<tr><th scope="row"><%= year.label %></th><% CV::Teaching::SEASONS.each do |s| %><td><%=
+  t.grid_cell(year[s]).map { |line| h(line) }.join('<br>') %></td><% end %></tr>
+<%- end -%>
+</tbody>
+</table>
+
+<%= partial('_teaching_notes', t: t, extra: [CV::Teaching::GRID_LEGEND]) %>
+### Course Descriptions
+
+<%- t.courses.each do |c| -%>
+**<%= h(c.code) %>** — _<%= h(c.title) %>_<% if c.units_label %> · <%= c.units_label %><% end %>
+{:.entry}
+
+<%= h(c.description) %><% if c.url %> <%= link(c.url) %><% end %>
+
+<%- if c.summary -%>
+<%= h(c.summary) %>
+{:.taught}
+
+<%- end -%>
+<%- end -%>
+
+<%= partial('_teaching_programs', t: t) %>

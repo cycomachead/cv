@@ -1,0 +1,25 @@
+<%# Layout `list` — the original presentation: a bulleted catalogue of
+    courses, then a bulleted list of terms. -%>
+### Course Descriptions
+
+<%# Courses with a public site get the URL appended after the description. -%>
+<%- t.courses.each do |c| -%>
+- **<%= h(c.code) %>** — _<%= h(c.title) %>_<% if c.units_label %> (<%= c.units_label %>)<% end %>. <%= h(c.description) %><% if c.url %> <%= link(c.url) %><% end %>
+<%- end %>
+
+### Teaching Assignments
+
+<%= partial('_teaching_notes', t: t) %>
+<%- t.terms.each do |term| -%>
+<%# A term can carry a program, courses, or both. -%>
+<%- if term.program -%>
+- **<%= h(term.name) %>** — <%= h("#{term.program['role']}, #{term.program['name']}") %><% if term.program['note'] %> (<%= h(term.program['note']) %>)<% end %>
+<%- end -%>
+<%- unless term.offerings.empty? -%>
+<%- items = term.offerings.map do |o|
+      detail = ["#{o.students} students", o.staff_label].compact.join(', ') if o.students
+      "#{o.instructor? ? '' : "#{h(o.role)}, "}#{h(o.code)}#{'\*' if o.cotaught}#{" (#{detail})" if detail}"
+    end -%>
+- **<%= h(term.name) %>** — <%= items.join(term.offerings.all?(&:instructor?) ? ', ' : '; ') %>
+<%- end -%>
+<%- end -%>

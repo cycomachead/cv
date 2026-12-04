@@ -12,6 +12,7 @@ module CV
   autoload :Macros,   'cv/macros'
   autoload :Bib,      'cv/bib'
   autoload :Data,     'cv/data'
+  autoload :Teaching, 'cv/teaching'
   autoload :Renderer, 'cv/renderer'
   autoload :Markdown, 'cv/markdown'
   autoload :Latex,    'cv/latex'

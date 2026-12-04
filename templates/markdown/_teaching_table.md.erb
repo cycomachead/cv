@@ -1,0 +1,31 @@
+<%# Layout `table` — course descriptions, then one chronological table of
+    every term. The table is raw HTML rather than a pipe table so each term
+    can head its own row group (rowspan + <tbody>), which Markdown tables
+    can't express. -%>
+### Course Descriptions
+
+<%- t.courses.each do |c| -%>
+- **<%= h(c.code) %>** — _<%= h(c.title) %>_<% if c.units_label %> (<%= c.units_label %>)<% end %>. <%= h(c.description) %><% if c.url %> <%= link(c.url) %><% end %>
+<%- end %>
+
+### Teaching Assignments
+
+<%= partial('_teaching_notes', t: t) %>
+<table class="teaching-table teaching-terms">
+<thead>
+<tr><th scope="col">Term</th><th scope="col">Course</th><th scope="col" class="num">Students</th><th scope="col" class="num">Staff</th></tr>
+</thead>
+<%- t.terms.each do |term| -%>
+<tbody>
+<%# A term can carry a program, courses, or both. -%>
+<%- if term.program -%>
+<tr><th scope="row"><%= h(term.name) %></th><td colspan="3"><%= h("#{term.program['role']}, #{term.program['name']}") %><% if term.program['note'] %> (<%= h(term.program['note']) %>)<% end %></td></tr>
+<%- end -%>
+<%- unless term.offerings.empty? -%>
+<%- term.offerings.each_with_index do |o, i| -%>
+<tr><% if i.zero? %><th scope="rowgroup" rowspan="<%= term.offerings.size %>"><%= h(term.name) %></th><% end %><td><%= h(o.code) %><%= '*' if o.cotaught %><%= ", #{h(o.role)}" unless o.instructor? %></td><td class="num"><%= o.students %></td><td class="num"><%= h(o.staff) %></td></tr>
+<%- end -%>
+<%- end -%>
+</tbody>
+<%- end -%>
+</table>

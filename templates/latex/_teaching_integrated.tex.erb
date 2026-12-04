@@ -1,0 +1,16 @@
+<%# Layout `integrated` — one entry per course: what it is, then when it was
+    taught, by role, with enrollment. There is no separate list of terms. -%>
+\subsection{Courses}
+<%= partial('_teaching_notes', t: t, extra: ['Enrollment is shown in parentheses after each term.']) -%>
+\vspace{5pt}
+\begin{description}\setlength\itemsep{0.9em}
+<%- t.courses.each do |c| -%>
+  \item[<%= h(c.code) %>] \textit{<%= h(c.title) %>}<% if c.units_label %> (<%= c.units_label %>)<% end %>. <%= h(c.description) %><% if c.url %> {\small <%= link(c.url) %>}<% end %>
+<%- c.by_role.each do |role, list| -%>
+    \newline{\small \textit{<%= h(role) %>, <%= CV::Teaching.count_terms(list.size) %>:} <%= list.map { |o| "#{h(o.term.name)}#{'*' if o.cotaught}#{" (#{o.students})" if o.students}" }.join(', ') %>}
+<%- end -%>
+<%- end -%>
+\end{description}
+\vspace{5pt}
+
+<%= partial('_teaching_programs', t: t) -%>

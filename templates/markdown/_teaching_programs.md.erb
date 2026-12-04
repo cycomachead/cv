@@ -1,0 +1,15 @@
+<%# Programs directed rather than courses taught (the EECS Summer Program). -%>
+<%- unless t.programs.empty? -%>
+### Program Leadership
+
+<%- t.programs.each do |prog| -%>
+**<%= h(prog.name) %>**
+{:.entry}
+
+<%= prog.roles.map { |role, list|
+      "_#{h(role)}:_ " + list.map { |pt| "#{h(pt.term.name)}#{" (#{h(pt.note)})" if pt.note}" }.join(', ')
+    }.join("<br>\n") %>
+{:.taught}
+
+<%- end -%>
+<%- end -%>

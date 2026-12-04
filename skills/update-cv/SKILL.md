@@ -83,6 +83,7 @@ For the chosen section, do this:
 
    **Teaching**
    - Any new course numbers taught? Any retired? Any new co-taught versions?
+   - For each new term: add an entry under `terms:` in `data/teaching.yml` — course code, `students:`, `staff:`, and `cotaught: true` where it applies. The code must match a `courses:` entry (either half of a cross-listed code works).
    - Updated course descriptions or unit changes?
 
    **Awards / Honors**
