@@ -83,6 +83,23 @@ One edit updates every output.
   original wordings from the retired handcrafted LaTeX; swap one in by
   uncommenting it and deleting the short version.
 
+- **Teaching**: `data/teaching.yml` holds the course catalogue (`courses:`)
+  and one entry per term (`terms:`), each listing the courses offered with
+  enrollment, staff size, and a `cotaught:` flag. `lib/cv/teaching.rb`
+  cross-links the two, so the same data can be shown by course or by term.
+  `layout:` in that file picks the presentation (web and PDF alike):
+
+  | `layout:`    | What it renders |
+  |--------------|-----------------|
+  | `integrated` | One entry per course — description, then the terms it was taught (by role, with enrollment). No separate term list. |
+  | `grid`       | An academic-year table (Fall / Spring / Summer) with the notes beneath, then course descriptions with a one-line history each, then program leadership. **Default.** |
+  | `table`      | Course descriptions, then a chronological Term / Course / Students / Staff table. |
+  | `list`       | The original two bulleted lists. |
+
+  `CV_TEACHING_LAYOUT=integrated make md` (or `make pdf`) overrides it for one
+  build, which is the quick way to compare them. Each layout is a pair of
+  partials, `templates/{markdown,latex}/_teaching_<layout>.*.erb`.
+
 ### Inline conventions
 
 The macros engine (`lib/cv/macros.rb`) translates a few markers consistently
@@ -168,9 +185,9 @@ title containing `&` renders correctly.
 data/                        # YAML content — the single source of truth
 personal.bib                 # citation database (manual + future DBLP imports)
 lib/cv/                      # Ruby: macros, bib (bibtex-ruby shim), data, renderer, markdown, latex, preview
-templates/markdown/          # cv.md.erb + 1 partial + preview shell + preview.css
+templates/markdown/          # cv.md.erb + partials + preview shell + preview.css
                              #   + sidebar.html.erb, cv-theme.js, cv-nav.js
-templates/latex/             # cv.tex.erb (drives the PDFs) + publications.tex.erb (fragment)
+templates/latex/             # cv.tex.erb (drives the PDFs) + teaching partials + publications.tex.erb (fragment)
 test/                        # minitest suite (`make test`)
 latex/                       # one-page-resume.tex (live) + retired handcrafted sources
 site/                        # static landing page (legacy; not part of the deploy)

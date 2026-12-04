@@ -1,0 +1,36 @@
+<%# Layout `list` — the original presentation: a description list of courses,
+    then one bullet per term. -%>
+\subsection{Course Descriptions}
+\vspace{5pt}
+\begin{description}\setlength\itemsep{0.7em}
+<%- t.courses.each do |c| -%>
+  \item[<%= h(c.code) %>] \textit{<%= h(c.title) %>}<% if c.units_label %> (<%= c.units_label %>)<% end %>. <%= h(c.description) %><% if c.url %> \small{<%= link(c.url) %>}<% end %>
+<%- end -%>
+\end{description}
+\vspace{5pt}
+
+\subsection{Teaching Assignments}
+<%- lines = t.notes -%>
+<%- if lines.any? -%>
+\begin{itemize}\setlength\itemsep{0.2em}
+<%- lines.each do |n| -%>
+  \item {\small <%= h(n) %>}
+<%- end -%>
+\end{itemize}
+<%- end -%>
+\newcommand{\semester}[2]{\item{\textbf{#1}\newline}#2}
+\begin{itemize}\setlength\itemsep{0.7em}
+<%- t.terms.each do |term| -%>
+<%# A term can carry a program, courses, or both. -%>
+<%- if term.program -%>
+  \semester{<%= h(term.name) %>}{<%= h("#{term.program['role']}, #{term.program['name']}") %><% if term.program['note'] %> (<%= h(term.program['note']) %>)<% end %>}
+<%- end -%>
+<%- unless term.offerings.empty? -%>
+<%- items = term.offerings.map do |o|
+      detail = ["#{o.students} students", o.staff_label].compact.join(', ') if o.students
+      "#{o.instructor? ? '' : "#{h(o.role)}, "}#{h(o.code)}#{'*' if o.cotaught}#{" (#{h(detail)})" if detail}"
+    end -%>
+  \semester{<%= h(term.name) %>}{<%= items.join(term.offerings.all?(&:instructor?) ? ', ' : '; ') %>}
+<%- end -%>
+<%- end -%>
+\end{itemize}

@@ -79,26 +79,10 @@ permalink: /cv/
 
 ## Teaching — UC Berkeley
 
-### Course Descriptions
-
-<%# Courses with a public site get the URL appended after the description. -%>
-<%- data.teaching['courses'].each do |c| -%>
-- **<%= h(c['code']) %>** — _<%= h(c['title']) %>_<% if c['units'] %> (<%= c['units'] %> <%= c['units'].to_s.strip == '1' ? 'unit' : 'units' %>)<% end %>. <%= h(c['description']) %><% if c['url'] %> <%= link(c['url']) %><% end %>
-<%- end %>
-
-### Teaching Assignments
-
-<%# A leading `*` (the co-taught legend) would otherwise parse as a list
-    bullet inside the blockquote and disappear — escape it for kramdown. -%>
-<%- notes = Array(data.teaching['notes']).map { |n| h(n).sub(/\A\*/) { '\*' } } -%>
-<%- unless notes.empty? -%>
-> <%= notes.join("<br>\n> ") %>
-<%- end %>
-
-<%- data.teaching['assignments'].each do |a| -%>
-- **<%= h(a['term']) %>** — <%= h(a['detail']) %>
-<%- end %>
-
+<%# The section has several interchangeable presentations — one partial each
+    under _teaching_<layout>.md.erb. Pick one with `layout:` in
+    data/teaching.yml (or CV_TEACHING_LAYOUT=... for a one-off build). -%>
+<%= partial("_teaching_#{teaching.layout}", t: teaching) %>
 ## Awards
 
 <%- data.awards.each do |a| -%>

@@ -1,0 +1,38 @@
+<%# Layout `table` — course descriptions, then one chronological table of
+    every term. `\\*` keeps a term's rows together across a page break. -%>
+\subsection{Course Descriptions}
+\vspace{5pt}
+\begin{description}\setlength\itemsep{0.7em}
+<%- t.courses.each do |c| -%>
+  \item[<%= h(c.code) %>] \textit{<%= h(c.title) %>}<% if c.units_label %> (<%= c.units_label %>)<% end %>. <%= h(c.description) %><% if c.url %> {\small <%= link(c.url) %>}<% end %>
+<%- end -%>
+\end{description}
+\vspace{5pt}
+
+\subsection{Teaching Assignments}
+<%= partial('_teaching_notes', t: t) -%>
+\vspace{4pt}
+{\small
+\setlength\LTleft{0pt}\setlength\LTright{\fill}
+\begin{longtable}{@{}l@{\hspace{2.5em}}p{0.4\textwidth}r@{\hspace{2.5em}}r@{}}
+\toprule
+\textbf{Term} & \textbf{Course} & \textbf{Students} & \textbf{Staff} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+<%- t.terms.each_with_index do |term, ti| -%>
+<%- gap = ti == t.terms.size - 1 ? '' : '\addlinespace' -%>
+<%# A term can carry a program, courses, or both. -%>
+<%- if term.program -%>
+<%= h(term.name) %> & \multicolumn{3}{@{}l@{}}{<%= h("#{term.program['role']}, #{term.program['name']}") %><% if term.program['note'] %> (<%= h(term.program['note']) %>)<% end %>} \\<%= gap %>
+<%- end -%>
+<%- unless term.offerings.empty? -%>
+<%- term.offerings.each_with_index do |o, i| -%>
+<%- last = i == term.offerings.size - 1 -%>
+<%= i.zero? ? h(term.name) : '' %> & <%= h(o.code) %><%= '*' if o.cotaught %><%= ", #{h(o.role)}" unless o.instructor? %> & <%= o.students %> & <%= h(o.staff) %> \\<%= last ? gap : '*' %>
+<%- end -%>
+<%- end -%>
+<%- end -%>
+\end{longtable}
+}

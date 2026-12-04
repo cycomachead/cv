@@ -21,6 +21,10 @@
 \usepackage{import}
 \usepackage[luatex]{xcolor}
 \usepackage{xspace}
+% Tables for the teaching section (the `table` and `grid` layouts).
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{booktabs}
 \PassOptionsToPackage{HTML}{xcolor}
 \PassOptionsToPackage{hyphens}{url}
 
@@ -125,30 +129,9 @@
 \section{Teaching --- UC Berkeley}
 \vspace{6pt}
 
-\subsection{Course Descriptions}
-\vspace{5pt}
-\begin{description}\setlength\itemsep{0.7em}
-<%- data.teaching['courses'].each do |c| -%>
-  \item[<%= h(c['code']) %>] \textit{<%= h(c['title']) %>}<% if c['units'] %> (<%= c['units'] %> <%= c['units'].to_s.strip == '1' ? 'unit' : 'units' %>)<% end %>. <%= h(c['description']) %><% if c['url'] %> \small{<%= link(c['url']) %>}<% end %>
-<%- end -%>
-\end{description}
-\vspace{5pt}
-
-\subsection{Teaching Assignments}
-<%- if (notes = Array(data.teaching['notes'])).any? -%>
-\begin{itemize}\setlength\itemsep{0.2em}
-<%- notes.each do |n| -%>
-  \item \small <%= h(n) %>
-<%- end -%>
-\end{itemize}
-<%- end -%>
-\newcommand{\semester}[2]{\item{\textbf{#1}\newline}#2}
-\begin{itemize}\setlength\itemsep{0.7em}
-<%- data.teaching['assignments'].each do |a| -%>
-  \semester{<%= h(a['term']) %>}{<%= h(a['detail']) %>}
-<%- end -%>
-\end{itemize}
-
+<%# One partial per presentation — _teaching_<layout>.tex.erb. Pick one with
+    `layout:` in data/teaching.yml (or CV_TEACHING_LAYOUT=... for a one-off). -%>
+<%= partial("_teaching_#{teaching.layout}", t: teaching) %>
 %%%%%%%%%%%%%%%%%%%%%%%%%%%% Awards %%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Awards}
 \vspace{6pt}

@@ -1,0 +1,7 @@
+<%# Footnotes under a teaching heading, set as one compact block of small
+    text; `extra` prepends layout-specific legend lines. -%>
+<%- lines = Array(defined?(extra) ? extra : nil) + t.notes -%>
+<%- if lines.any? -%>
+\vspace{4pt}
+{\small\color{color2} <%= lines.map { |n| h(n) }.join("\\newline\n") %>\par}
+<%- end -%>

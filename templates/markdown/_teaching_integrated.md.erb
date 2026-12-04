@@ -1,0 +1,22 @@
+<%# Layout `integrated` — one entry per course: what it is, then when it was
+    taught, by role, with enrollment. There is no separate list of terms. -%>
+### Courses
+
+<%= partial('_teaching_notes', t: t, extra: ['Enrollment is shown in parentheses after each term.']) %>
+<%- t.courses.each do |c| -%>
+**<%= h(c.code) %>** — _<%= h(c.title) %>_<% if c.units_label %> · <%= c.units_label %><% end %>
+{:.entry}
+
+<%= h(c.description) %><% if c.url %> <%= link(c.url) %><% end %>
+
+<%- history = c.by_role.map do |role, list|
+      terms = list.map { |o| "#{h(o.term.name)}#{'\*' if o.cotaught}#{" (#{o.students})" if o.students}" }
+      "_#{h(role)}, #{CV::Teaching.count_terms(list.size)}:_ #{terms.join(', ')}"
+    end -%>
+<%- unless history.empty? -%>
+<%= history.join("<br>\n") %>
+{:.taught}
+
+<%- end -%>
+<%- end -%>
+<%= partial('_teaching_programs', t: t) %>
