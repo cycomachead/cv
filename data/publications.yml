@@ -12,6 +12,7 @@
 
 - heading: Invited Talks, Workshops & Lectures
   id:      invited
+  reverse: true
   items:
     - title:  "Faberllull: Robotics and Programming for Education 2026"
       kind:   Invited Resident
@@ -89,10 +90,48 @@
   id:      presentations
   reverse: true
   items:
+    # SIGCSE 2027 — accepted, to appear. Swap the venue for the V. 2
+    # proceedings title once published.
+    - authors: ["Garcia, Daniel", "Ball, Michael", "Mönig, Jens", "Bettencourt, Bryant", "Dastur, Della", "Phelps, Victoria", "Garcia, Yuan", "Mock, Lauren"]
+      title:   "Let's Play Games to Teach Beginners how AI Works! A Hands-on and Interactive Introduction to the Fundamentals of Artificial Intelligence using CS Unplugged Activities and Snap! Simulations"
+      kind:    Tutorial
+      venue:   "SIGCSE 2027: 58th ACM Technical Symposium on Computer Science Education, Sacramento, CA (to appear)"
+      date:    "February 17–20, 2027"
+      year:    2027
+      url:     "https://doi.org/10.1145/3857223.3860279"
+    - authors: ["McGaha, Travis", "Blank, Adam", "Ball, Michael", "Rampure, Suraj", "Velasco, Yesenia", "Walther, Kendra"]
+      title:   "Teaching Faculty Careers without a PhD: A Mentoring Community"
+      kind:    BoF
+      venue:   "SIGCSE 2027: 58th ACM Technical Symposium on Computer Science Education, Sacramento, CA (to appear)"
+      date:    "February 17–20, 2027"
+      year:    2027
+      url:     "https://doi.org/10.1145/3857223.3862958"
+    - authors: ["Ball, Michael", "Garcia, Daniel", "Mönig, Jens", "Hügle, Jadga", "Phelps, Victoria"]
+      title:   "A Community of Snap! Educators — Tools for Teaching AI Concepts"
+      kind:    BoF
+      venue:   "SIGCSE 2027: 58th ACM Technical Symposium on Computer Science Education, Sacramento, CA (to appear)"
+      date:    "February 17–20, 2027"
+      year:    2027
+      url:     "https://doi.org/10.1145/3857223.3862959"
+    - authors: ["Kalyan, Sriya", "Phelps, Victoria", "Jeong, Nahee", "Ball, Michael", "Garcia, Daniel"]
+      title:   "Sustainable Scaling Practices: Policies, Staff Training, and Effective Teaching for Large Introductory CS Classes"
+      kind:    BoF
+      venue:   "SIGCSE 2027: 58th ACM Technical Symposium on Computer Science Education, Sacramento, CA (to appear)"
+      date:    "February 17–20, 2027"
+      year:    2027
+      url:     "https://doi.org/10.1145/3857223.3862980"
+    - authors: ["Mönig, Jens", "Hügle, Jadga", "Ball, Michael", "Phelps, Victoria", "Garcia, Daniel"]
+      title:   "Snap! 12 — Embracing AI with Neural Network Support and More!"
+      kind:    Demo
+      venue:   "SIGCSE 2027: 58th ACM Technical Symposium on Computer Science Education, Sacramento, CA (to appear)"
+      date:    "February 17–20, 2027"
+      year:    2027
+      url:     "https://doi.org/10.1145/3857223.3862925"
+
     # SIGCSE 2026
     - authors: ["Ball, Michael", "Mönig, Jens", "Garcia, Daniel", "Phelps, Victoria", "Garcia, Yuan", "Huegle, Jadga"]
       title:   "A Community of Snap! Educators — New Features and Tools for Teaching AI"
-      kind:    Demo
+      kind:    BoF
       venue:   "SIGCSE 2026: Proceedings of the 57th ACM Technical Symposium on Computer Science Education V. 2"
       date:    February 2026
       year:    2026
@@ -381,6 +420,7 @@
 
 - heading: Other Writing
   id:      other_writing
+  reverse: true
   items:
     - authors: ["Fox, Armando"]
       title:   "Engineering Software as a Service, 2nd Edition — Contributed Book Chapter on Accessibility"
@@ -401,6 +441,7 @@
 
 - heading: Theses
   id:      theses
+  reverse: true
   items:
     - authors: ["Ball, Michael"]
       title:   "Lambda — An Autograder for Snap!"

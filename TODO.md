@@ -1,5 +1,8 @@
 # Content Gaps (need user input)
 
+- [ ] Add a summary for the 2026–2027 Disability Faculty Learning Program
+      entry in `data/grants.yml`
+
 - [ ] Add Snap!Con 2025 session details (placeholder comment in the retired
       `latex/6-publications-conferences.tex`)
 - [ ] Add UC Open 2026 entry (placeholder comment, same file)

@@ -39,6 +39,10 @@
 
 - heading: Departmental & Institutional Service
   items:
+    - when:   "2024–2027"
+      detail: UC Berkeley EECS Computer Networks and Instructional Labs Committee
+    - when:   "2026–2027"
+      detail: UC-AFT "Unit 18" Leadership Fellow
     - when:   "2025–2026"
       detail: UC Berkeley EECS Summer 2026 Instruction, Faculty Co-Director
     - when:   2026
@@ -47,8 +51,6 @@
       detail: UC Berkeley EECS Summer 2025 Instruction, Faculty Co-Director
     - when:   2025
       detail: UC Berkeley Unit 18 Faculty Excellence Review Committee (Lecturer in Economics)
-    - when:   "2024–2025"
-      detail: UC Berkeley EECS Computer Networks and Instructional Labs Committee
     - when:   "2023–2024"
       detail: UC Berkeley EECS Summer 2024 Instruction, Faculty Co-Director
       note:   "Hired 10 Unit 18 Lecturers; involved in union- and campus-level negotiations."
