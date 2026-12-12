@@ -1,0 +1,14 @@
+<%# Programs directed rather than courses taught (the EECS Summer Program). -%>
+<%- unless t.programs.empty? -%>
+\subsection{Program Leadership}
+\vspace{5pt}
+\begin{description}\setlength\itemsep{0.7em}
+<%- t.programs.each do |prog| -%>
+  \item[<%= h(prog.name) %>] \mbox{}
+<%- prog.roles.each do |role, list| -%>
+    \newline{\small \textit{<%= h(role) %>:} <%= list.map { |pt| "#{h(pt.term.name)}#{" (#{h(pt.note)})" if pt.note}" }.join(', ') %>}
+<%- end -%>
+<%- end -%>
+\end{description}
+\vspace{5pt}
+<%- end -%>

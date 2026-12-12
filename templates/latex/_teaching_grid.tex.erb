@@ -1,0 +1,41 @@
+<%# Layout `grid` — an academic-year grid (Fall / Spring / Summer) for the
+    at-a-glance history with its footnotes beneath, then the courses, each
+    with a one-line summary of how often it was taught, then the programs
+    directed. -%>
+\subsection{Teaching Assignments}
+\vspace{4pt}
+{\small
+\setlength\LTleft{0pt}\setlength\LTright{\fill}
+\newcolumntype{Y}[1]{>{\raggedright\arraybackslash}p{#1}}
+\begin{longtable}{@{}l@{\hspace{1.5em}}Y{0.27\textwidth}Y{0.27\textwidth}Y{0.25\textwidth}@{}}
+\toprule
+\textbf{Year} & \textbf{Fall} & \textbf{Spring} & \textbf{Summer} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+<%- years = t.academic_years -%>
+<%- years.each_with_index do |year, yi| -%>
+<%- cells = CV::Teaching::SEASONS.map do |s|
+      t.grid_cell(year[s]).map { |line| h(line) }.join('\newline ')
+    end -%>
+<%= year.label %> & <%= cells.join(' & ') %> \\<%= yi == years.size - 1 ? '' : '\addlinespace' %>
+<%- end -%>
+\end{longtable}
+}
+<%= partial('_teaching_notes', t: t, extra: [CV::Teaching::GRID_LEGEND]) -%>
+\vspace{5pt}
+
+\subsection{Course Descriptions}
+\vspace{5pt}
+\begin{description}\setlength\itemsep{0.9em}
+<%- t.courses.each do |c| -%>
+  \item[<%= h(c.code) %>] \textit{<%= h(c.title) %>}<% if c.units_label %> (<%= c.units_label %>)<% end %>. <%= h(c.description) %><% if c.url %> {\small <%= link(c.url) %>}<% end %>
+<%- if c.summary -%>
+    \newline{\small <%= h(c.summary) %>}
+<%- end -%>
+<%- end -%>
+\end{description}
+\vspace{5pt}
+
+<%= partial('_teaching_programs', t: t) -%>

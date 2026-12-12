@@ -1,0 +1,8 @@
+<%# The footnotes under a teaching heading. A leading `*` (the co-taught
+    legend) would otherwise parse as a list bullet inside the blockquote and
+    disappear — escape it for kramdown. `extra` prepends layout-specific
+    legend lines. -%>
+<%- lines = (Array(defined?(extra) ? extra : nil) + t.notes).map { |n| h(n).sub(/\A\*/) { '\*' } } -%>
+<%- unless lines.empty? -%>
+> <%= lines.join("<br>\n> ") %>
+<%- end -%>

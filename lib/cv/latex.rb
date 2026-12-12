@@ -30,11 +30,12 @@ module CV
 
     module_function
 
-    def build(output: DEFAULT_OUTPUT, data: nil, bib: nil)
+    def build(output: DEFAULT_OUTPUT, data: nil, bib: nil, teaching_layout: nil)
       data ||= CV::Data.load
       bib  ||= CV::Bib.load
       tex = CV::Renderer.new(format: :latex)
-                        .render('cv.tex', data: data, bib: bib)
+                        .render('cv.tex', data: data, bib: bib,
+                                          locals: { teaching_layout: teaching_layout })
       FileUtils.mkdir_p(File.dirname(output))
       File.write(output, tex)
       write_variants(File.dirname(output), File.basename(output, '.tex'))

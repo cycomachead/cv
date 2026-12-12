@@ -492,6 +492,63 @@ body:has(> .cv-layout) {
    Mute the color slightly. */
 .cv-content .entry br + * { color: var(--cv-pacific); }
 
+/* ---------------- Teaching ---------------- */
+/* `.taught` is the line under a course saying when it ran — set a step
+   smaller and muted so the description stays the primary text. */
+.cv-content .taught {
+  margin: 0.3rem 0 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--cv-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.cv-content .taught em { color: var(--cv-text); }
+
+/* Teaching tables are set like a typeset (booktabs) table: a rule above and
+   below, one under the header, hairlines between row groups, and no vertical
+   rules, fills, or zebra stripes — closer to text than to a spreadsheet. */
+.cv-content .teaching-table {
+  width: 100%;
+  margin: 0.9rem 0 1.4rem;
+  border-collapse: collapse;
+  border-top: 1.5px solid var(--cv-text);
+  border-bottom: 1.5px solid var(--cv-text);
+  font-size: 0.95rem;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+.cv-content .teaching-table th,
+.cv-content .teaching-table td {
+  padding: 0.3rem 1rem 0.3rem 0;
+  text-align: left;
+  vertical-align: top;
+  font-weight: 400;
+}
+.cv-content .teaching-table th:last-child,
+.cv-content .teaching-table td:last-child { padding-right: 0; }
+.cv-content .teaching-table thead th {
+  padding-top: 0.4rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--cv-text);
+  font-family: var(--cv-heading-font);
+  font-weight: 600;
+}
+.cv-content .teaching-table tbody th {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.cv-content .teaching-table .num { text-align: right; }
+/* Chronological table: each term is its own <tbody>; rule them off. */
+.cv-content .teaching-terms tbody + tbody tr:first-child > * {
+  border-top: 1px solid var(--cv-rule);
+}
+.cv-content .teaching-terms td,
+.cv-content .teaching-terms tbody th { padding-top: 0.2rem; padding-bottom: 0.2rem; }
+.cv-content .teaching-terms th[scope="col"]:nth-child(2) { width: 50%; }
+/* Academic-year grid: one row per year, three equal term columns. */
+.cv-content .teaching-grid tbody tr + tr > * { border-top: 1px solid var(--cv-rule); }
+.cv-content .teaching-grid td { width: 29%; }
+
 /* ---------------- Reversed publication lists ---------------- */
 .cv-content ol[reversed] { list-style: decimal; }
 .cv-content ol[reversed] li { margin-bottom: 0.6rem; }
@@ -521,4 +578,5 @@ body:has(> .cv-layout) {
   }
   .cv-content h2 { border-bottom-color: #000; }
   .cv-content .entry { break-inside: avoid; }
+  .cv-content .teaching-table tbody tr { break-inside: avoid; }
 }

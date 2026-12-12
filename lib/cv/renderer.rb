@@ -65,6 +65,16 @@ module CV
         @helpers[:render_partial].call(name, locals)
       end
 
+      # The teaching section's read model (courses ⇄ terms, academic years)
+      # and the layout chosen for it. A `teaching_layout` local, when the
+      # caller passes one, wins over the environment and the YAML.
+      def teaching
+        @teaching ||= CV::Teaching.new(
+          data.teaching,
+          layout: respond_to?(:teaching_layout) ? teaching_layout : nil
+        )
+      end
+
       def get_binding
         binding
       end

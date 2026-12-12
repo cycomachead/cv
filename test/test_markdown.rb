@@ -157,10 +157,13 @@ class MarkdownBuildTest < Minitest::Test
         'CS 88 / DATA C88C'    => 'c88c.org',
         'CS 169A'              => 'saasbook.info',
         'DATA 101 / CS C187'   => 'data101.org' }.each do |code, host|
-        line = md.lines.find { |l| l.start_with?("- **#{code}**") }
-        refute_nil line, "no course line for #{code}"
-        assert_match(/\[#{Regexp.escape(host)}\]\(https:\/\/#{Regexp.escape(host)}\)\s*\z/,
-                     line.strip, "#{code} should end with a link to #{host}")
+        # The description is the first non-blank line after the course heading.
+        lines = md.lines.map(&:strip)
+        at    = lines.index { |l| l.start_with?("**#{code}** —") }
+        refute_nil at, "no course entry for #{code}"
+        desc = lines[(at + 1)..].find { |l| !l.empty? && l != '{:.entry}' }
+        assert_match(/\[#{Regexp.escape(host)}\]\(https:\/\/#{Regexp.escape(host)}\)\z/,
+                     desc, "#{code} should end with a link to #{host}")
       end
     end
   end
