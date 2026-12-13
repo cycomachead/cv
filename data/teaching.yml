@@ -115,6 +115,14 @@ notes:
 # A term spent running a program uses `program: { role, name, note }` —
 # instead of `offerings:`, or alongside it when a course was taught too.
 terms:
+  - term: Spring 2027
+    offerings:
+      - { course: DATA C88C, students: 500 }
+      - { course: CS 169L, cotaught: true, students: 30 }
+  - term: Fall 2026
+    offerings:
+      - { course: CS 169A, students: 115, staff: 3 }
+      - { course: CS 375, students: 70, staff: 0 }
   - term: Summer 2026
     offerings:
       - { course: CS 168, cotaught: true, students: 150 }

@@ -119,7 +119,7 @@ class TeachingTest < Minitest::Test
 
   def test_real_data_resolves_and_every_course_was_taught
     t = CV::Teaching.new(CV::Data.load.teaching)
-    assert_equal 48, t.terms.sum { |term| term.offerings.size }
+    assert_equal 52, t.terms.sum { |term| term.offerings.size }
     t.courses.each { |c| refute_empty c.offerings, "#{c.code} has no terms" }
   end
 
